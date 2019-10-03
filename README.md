@@ -9,3 +9,11 @@ Internet Gateway for the public subnet and a VPC Flow Log. Actual VPC CIDR
 assignment and subnet IPs are parameterized. This is intended for use as a StackSet
 to deploy to multiple client accounts, wherein each client account gets a different
 parameter set to define it's VPC IP range.
+
+## GuardDutyMasterExecutionRole.yml
+For deployment into all accounts that will run GuardDuty and report findings back
+to the Master account. This can be deployed via StackSets from the Master (assuming
+you have the necessary StackSet execution roles created on Master and client accounts).
+This allows the GuardyDuty setup script to assume role into the client accounts through
+the Master account in order to enable GuardDuty in the clients and accept the 
+invitation from the Master.
