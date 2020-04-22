@@ -17,3 +17,14 @@ you have the necessary StackSet execution roles created on Master and client acc
 This allows the GuardyDuty setup script to assume role into the client accounts through
 the Master account in order to enable GuardDuty in the clients and accept the 
 invitation from the Master.
+
+## EventBridgeRulesAndSNSTopics.yml
+This CFN template creates two Event rules and associated SNS topics. It is intended
+for deployment in the Master Organization account. One rule captures
+a 'CreateAccountResult' event from an Organization, which happens shortly after a 
+new account is created in the Org. It sends the Event JSON to SNS, where it can then be 
+accessed by a Lambda function for further action. In the Control Tower context, the
+'MoveAccount' event is more useful, as it happens further along in the account
+provisioning sequence, and the event it generates can be used to determine 
+OU-based provisioning items, such as applying different Config Rules depending on
+which OU an account is moved into.
